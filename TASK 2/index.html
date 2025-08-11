@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=, initial-scale=1.0" />
+    <title>REVERSED WORD</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <h2>Reverse The Word In The Sentence</h2>
+    <input type="text" id="input" placeholder="give me a sentence" />
+    <button onclick="reverse()">REVERSE</button>
+    <p id="output"></p>
+    <script>
+      function reverse() {
+        const input = document.getElementById("input").value;
+        const reverse = input
+          .split(" ")
+          .map((word) => word.split("").reverse().join(""))
+          .join(" ");
+        document.getElementById("output").innerText =
+          "REVERSED SENTENCE: " + reverse;
+      }
+    </script>
+  </body>
+</html>
