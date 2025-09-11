@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vowel Counter</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono&display=swap");
+
+      body {
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #3c3c80, #7f42aa, #6d607c);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: "JetBrains Mono", monospace;
+        color: #ffffff;
+        overflow: hidden;
+      }
+
+      .container {
+        background-color: rgba(255, 255, 255, 0.05);
+        border: 2px solid rgba(255, 255, 255, 0.2);
+        box-shadow: 0 0 25px rgba(255, 100, 200, 0.4);
+        padding: 40px;
+        border-radius: 20px;
+        width: 90%;
+        max-width: 500px;
+        text-align: center;
+        backdrop-filter: blur(10px);
+      }
+
+      h1 {
+        font-size: 1.8em;
+        margin-bottom: 20px;
+        color: #ff9ff3;
+        text-shadow: 0 0 10px #ff9ff3;
+      }
+
+      input[type="text"] {
+        padding: 12px;
+        width: 80%;
+        max-width: 350px;
+        font-size: 1em;
+        border: 2px solid #ff9ff3;
+        border-radius: 8px;
+        background-color: rgba(255, 255, 255, 0.1);
+        color: #131212;
+        outline: none;
+        text-align: center;
+        transition: 0.3s;
+      }
+
+      input[type="text"]:focus {
+        box-shadow: 0 0 15px #ff9ff3;
+      }
+
+      button {
+        margin-top: 20px;
+        background: linear-gradient(to right, #ff6ec4, #7873f5);
+        color: white;
+        border: none;
+        padding: 12px 28px;
+        font-size: 1em;
+        font-weight: bold;
+        border-radius: 8px;
+        cursor: pointer;
+        box-shadow: 0 0 15px rgba(255, 105, 180, 0.7);
+        transition: transform 0.2s ease, box-shadow 0.3s ease;
+      }
+
+      button:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 25px rgba(255, 105, 180, 1),
+          0 0 35px rgba(138, 43, 226, 0.9);
+      }
+
+      .result {
+        margin-top: 25px;
+        font-size: 1.3em;
+        color: #00f5d4;
+        text-shadow: 0 0 10px #00f5d4;
+      }
+
+      .note {
+        font-size: 0.9em;
+        color: #ccc;
+        margin-top: 15px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>🔤 Vowel Counter</h1>
+      <input type="text" id="inputString" placeholder="Type a sentence..." />
+      <br />
+      <button onclick="countVowels()">🔍 Count Vowels</button>
+      <div class="result" id="vowelResult">
+        💡 Vowel count will appear here.
+      </div>
+      <div class="note">Hint: a, e, i, o, u (case-insensitive)</div>
+    </div>
+
+    <script>
+      function countVowels() {
+        const input = document.getElementById("inputString").value;
+        const resultBox = document.getElementById("vowelResult");
+
+        if (!input.trim()) {
+          resultBox.innerHTML = "⚠️ Please enter a string.";
+          return;
+        }
+
+        const vowelCount = (input.match(/[aeiou]/gi) || []).length;
+        resultBox.innerHTML = `✅ Vowel Count: <strong>${vowelCount}</strong>`;
+      }
+    </script>
+  </body>
+</html>
