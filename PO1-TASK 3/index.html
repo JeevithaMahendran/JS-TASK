@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Basic Elegant Calculator</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <style>
+      /* Global Reset */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(to right, #9c6ad1, #55b2bd);
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .calculator-wrapper {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(15px);
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        width: 350px;
+        color: #fff;
+      }
+
+      .calculator h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        font-size: 24px;
+        color: #f0f0f0;
+      }
+
+      .inputs {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        margin-bottom: 25px;
+      }
+
+      .inputs input {
+        padding: 12px;
+        border: none;
+        border-radius: 10px;
+        font-size: 16px;
+        outline: none;
+        transition: 0.3s;
+      }
+
+      .inputs input:focus {
+        box-shadow: 0 0 5px rgba(255, 255, 255, 0.6);
+      }
+
+      .operations {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+        margin-bottom: 20px;
+      }
+
+      .operations button {
+        padding: 12px;
+        font-size: 18px;
+        font-weight: bold;
+        border: none;
+        border-radius: 10px;
+        background-color: #ffffff;
+        color: #333;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .operations button:hover {
+        background-color: #f39c12;
+        color: white;
+        transform: scale(1.05);
+      }
+
+      .result {
+        text-align: center;
+        font-size: 18px;
+        font-weight: bold;
+        min-height: 24px;
+        margin-top: 10px;
+        color: #ffffff;
+      }
+    </style>
+    <div class="calculator-wrapper">
+      <div class="calculator">
+        <h2>Basic Calculator</h2>
+
+        <div class="inputs">
+          <input type="number" id="number1" placeholder="Enter Number 1" />
+          <input type="number" id="number2" placeholder="Enter Number 2" />
+        </div>
+
+        <div class="operations">
+          <button onclick="calculate('add')">+</button>
+          <button onclick="calculate('subtract')">−</button>
+          <button onclick="calculate('multiply')">×</button>
+          <button onclick="calculate('divide')">÷</button>
+        </div>
+
+        <div class="result" id="resultBox">Result will appear here</div>
+      </div>
+    </div>
+
+    <script>
+      function calculate(operation) {
+        const num1 = parseFloat(document.getElementById("number1").value);
+        const num2 = parseFloat(document.getElementById("number2").value);
+        const resultBox = document.getElementById("resultBox");
+
+        if (isNaN(num1) || isNaN(num2)) {
+          resultBox.textContent = "⚠️ Please enter both numbers.";
+          return;
+        }
+
+        let result;
+        switch (operation) {
+          case "add":
+            result = num1 + num2;
+            resultBox.textContent = `Addition: ${num1} + ${num2} = ${result}`;
+            break;
+          case "subtract":
+            result = num1 - num2;
+            resultBox.textContent = `Subtraction: ${num1} - ${num2} = ${result}`;
+            break;
+          case "multiply":
+            result = num1 * num2;
+            resultBox.textContent = `Multiplication: ${num1} × ${num2} = ${result}`;
+            break;
+          case "divide":
+            if (num2 === 0) {
+              resultBox.textContent = "❌ Cannot divide by zero!";
+            } else {
+              result = num1 / num2;
+              resultBox.textContent = `Division: ${num1} ÷ ${num2} = ${result.toFixed(
+                2
+              )}`;
+            }
+            break;
+          default:
+            resultBox.textContent = "Unknown operation.";
+        }
+      }
+    </script>
+  </body>
+</html>
