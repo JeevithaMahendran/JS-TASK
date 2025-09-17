@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Validate Name Field</title>
+    <!-- Import Google Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg, #7facb9, #783d8f, #3b5d85, #2575fc);
+        background-size: 400% 400%;
+        animation: gradientBG 12s ease infinite;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+      }
+
+      .container {
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(12px);
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        padding: 35px 45px;
+        border-radius: 20px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+        text-align: center;
+        width: 370px;
+        color: #fff;
+        animation: fadeIn 0.8s ease-in-out;
+      }
+
+      h2 {
+        margin-bottom: 20px;
+        font-weight: 600;
+        font-size: 24px;
+        letter-spacing: 1px;
+        text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+      }
+
+      label {
+        font-weight: 600;
+        display: block;
+        margin-bottom: 10px;
+        color: #f1f1f1;
+        font-size: 15px;
+      }
+
+      input {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 12px;
+        outline: none;
+        font-size: 15px;
+        color: #333;
+        background: #fff;
+        box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.2);
+        transition: all 0.3s ease;
+      }
+
+      input:focus {
+        box-shadow: 0 0 12px rgba(255, 255, 255, 0.7);
+        transform: scale(1.02);
+      }
+
+      button {
+        margin-top: 18px;
+        padding: 12px;
+        width: 100%;
+        border: none;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #43e97b, #38f9d7);
+        color: white;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        letter-spacing: 1px;
+        transition: transform 0.3s ease, background 0.4s ease;
+      }
+
+      button:hover {
+        transform: translateY(-3px) scale(1.05);
+        background: linear-gradient(135deg, #38f9d7, #43e97b);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      }
+
+      #result {
+        margin-top: 20px;
+        font-size: 15px;
+        font-weight: 500;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+      }
+
+      .error {
+        color: #ff4b5c;
+      }
+
+      .success {
+        color: #2ecc71;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes gradientBG {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Name Validation</h2>
+
+      <form id="nameForm">
+        <label for="name">Enter your name:</label>
+        <input
+          type="text"
+          id="name"
+          name="name"
+          placeholder="e.g. John Doe"
+          required
+        />
+        <button type="submit">Validate</button>
+      </form>
+
+      <p id="result"></p>
+    </div>
+
+    <script>
+      document
+        .getElementById("nameForm")
+        .addEventListener("submit", function (event) {
+          event.preventDefault(); // stop form from submitting
+
+          const name = document.getElementById("name").value.trim();
+          const result = document.getElementById("result");
+
+          // Regex: only letters (A–Z, a–z) and spaces allowed
+          const regex = /^[A-Za-z ]+$/;
+
+          if (name === "") {
+            result.textContent = `"${name}" is invalid ❌ (Name cannot be empty)`;
+            result.className = "error";
+          } else if (regex.test(name)) {
+            result.textContent = `${name} is valid ✅`;
+            result.className = "success";
+          } else {
+            result.textContent = `${name} is invalid ❌ (Only letters & spaces allowed)`;
+            result.className = "error";
+          }
+        });
+    </script>
+  </body>
+</html>
